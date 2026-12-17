@@ -1,0 +1,13 @@
+build/
+build-lab/
+sdkconfig.old
+sdkconfig.lab
+sdkconfig.lab.old
+# Credenciales del laboratorio
+esp32s3_lluvia_nivel/main/config_lab.h
+# Base de datos local del receptor de prueba
+*.db
+.vscode/
+
+# Credenciales reales de la estacion (WiFi, camara). Plantilla: camera_config.h.example
+esp32s3_lluvia_nivel/main/camera_config.h

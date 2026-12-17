@@ -1,0 +1,63 @@
+menu "Estacion Mburicao"
+
+    config ESTACION_ENVIO_WIFI
+        bool "Enviar mediciones por WiFi (HTTP POST)"
+        default y
+        help
+            Canal principal de envio. Necesita DATA_UPLOAD_URL y
+            DATA_UPLOAD_TOKEN en camera_config.h (o config_lab.h en modo
+            laboratorio); si no estan definidos, el canal queda deshabilitado
+            y la estacion usa solo el DTU, como antes.
+
+    config ESTACION_WIFI_COMO_DTU
+        bool "Por WiFi, enviar lo mismo que el DTU al mismo PHP del servidor"
+        depends on ESTACION_ENVIO_WIFI
+        default n
+        help
+            Envia por WiFi el mismo POST que hace el DTU (d=unix,lluvia,nivel)
+            al PHP que ya recibe sus datos. Los datos llegan a la misma tabla
+            sin cambiar nada en el servidor. Si camera_config.h define
+            DATA_UPLOAD_URL, esa URL tiene prioridad.
+
+    config ESTACION_WIFI_URL_DTU
+        string "URL del PHP que recibe los datos del DTU"
+        depends on ESTACION_WIFI_COMO_DTU
+        default "http://servidor.ejemplo/insertar_medicion.php"
+        help
+            Solo se usa si camera_config.h no define URL_DATOS_DTU. Lo
+            recomendable es poner la URL real en camera_config.h, que no se
+            sube a git, y dejar aqui el valor de ejemplo.
+
+    config ESTACION_ENVIO_DTU
+        bool "Usar el DTU celular (respaldo si falla el WiFi)"
+        default y
+        help
+            Desactivar cuando el DTU se desconecte de la estacion: se evita
+            esperar 8 s por cada envio a un modem que no esta.
+
+    config ESTACION_PERIODO_SEG
+        int "Periodo de medicion (segundos)"
+        range 60 3600
+        default 300
+        help
+            Debe dividir exactamente a 3600 (60, 120, 300, 600, 900...).
+            En el laboratorio conviene 60 para ver resultados rapido.
+
+    config ESTACION_MODO_LAB
+        bool "Modo laboratorio"
+        default n
+        help
+            Toma la configuracion de main/config_lab.h (WiFi del laboratorio
+            y servidor de prueba) en lugar de camera_config.h. Sin CAMERA_IP
+            definido no intenta sacar ni subir fotos.
+
+    config ESTACION_SENSORES_SIMULADOS
+        bool "Simular sensores con valores fijos (solo laboratorio)"
+        depends on ESTACION_MODO_LAB
+        default n
+        help
+            No lee Modbus: envia lluvia=0.0 y nivel=1.234 en cada medicion,
+            para probar el envio de punta a punta sin sensores. Solo existe
+            en modo laboratorio, asi la estacion nunca envia datos falsos.
+
+endmenu

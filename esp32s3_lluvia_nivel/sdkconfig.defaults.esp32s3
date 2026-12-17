@@ -1,0 +1,7 @@
+# Estación: ESP32-S3 con flash de 8 MB
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+
+# WiFi como canal principal: el mismo POST que hace el DTU, al mismo PHP
+# (la URL va en camera_config.h, URL_DATOS_DTU).
+# El DTU queda de respaldo. Para volver a solo DTU: poner "n" y reconfigurar.
+CONFIG_ESTACION_WIFI_COMO_DTU=y

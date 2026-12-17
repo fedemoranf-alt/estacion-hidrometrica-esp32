@@ -1,0 +1,2 @@
+# Laboratorio: ESP32 clásico (WROOM-32 / WROVER-IE), 4 MB de flash alcanza
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y

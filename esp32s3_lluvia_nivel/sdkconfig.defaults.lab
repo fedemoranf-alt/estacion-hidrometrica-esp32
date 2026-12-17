@@ -1,0 +1,14 @@
+# Perfil de laboratorio (se suma a sdkconfig.defaults). Ver lab.ps1.
+CONFIG_ESTACION_MODO_LAB=y
+CONFIG_ESTACION_PERIODO_SEG=60
+# Sin sensores: enviar valores fijos (lluvia=0.0, nivel=1.234)
+CONFIG_ESTACION_SENSORES_SIMULADOS=y
+# En el laboratorio no hay DTU conectado
+# CONFIG_ESTACION_ENVIO_DTU is not set
+
+# Placa de laboratorio con alimentación débil: se reiniciaba por brownout
+# en la calibración del WiFi. Menos potencia de transmisión = picos de
+# corriente más bajos; sin detector de brownout, aguanta la caída breve.
+# SOLO laboratorio: la estación conserva ambos valores por defecto.
+CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=11
+# CONFIG_ESP_BROWNOUT_DET is not set

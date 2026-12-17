@@ -1,0 +1,31 @@
+#pragma once
+
+// ============================================================
+// Configuración propia de cada estación — plantilla de ejemplo
+//
+// Copiar este archivo a "camera_config.h" (mismo directorio) y completar
+// con los valores reales. "camera_config.h" está en .gitignore:
+// NO SUBIRLO A GIT, porque tiene claves.
+// ============================================================
+
+// WiFi de la estación (obligatorio)
+#define WIFI_SSID       "nombre-de-la-red"
+#define WIFI_PASSWORD   "clave-de-la-red"
+
+// Dónde se envían las mediciones por WiFi: el mismo POST que hace el DTU
+// (d=<unix>,<lluvia>,<nivel>). Necesario si en menuconfig está activada
+// "Por WiFi, enviar lo mismo que el DTU" (ESTACION_WIFI_COMO_DTU).
+#define URL_DATOS_DTU   "http://servidor.ejemplo/insertar_medicion.php"
+
+// Cámara IP (protocolo DVRIP, puerto TCP típico 34567).
+// Opcional: sin CAMERA_IP no se sacan fotos.
+#define CAMERA_IP       "192.168.1.64"
+#define CAMERA_PORT     34567
+#define CAMERA_USER     "usuario-camara"
+#define CAMERA_PASSWORD "clave-camara"
+
+// Endpoint PHP propio que recibe la foto por multipart/form-data
+#define PHP_UPLOAD_URL  "http://servidor.ejemplo/insertarImagen.php"
+
+// Nombre de esta estación, usado como metadato al subir fotos
+#define NOMBRE_ESTACION "MiEstacion"

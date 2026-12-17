@@ -1,0 +1,24 @@
+#pragma once
+
+// ============================================================
+// Configuración del LABORATORIO (solo se usa con ESTACION_MODO_LAB)
+//
+// Copiar este archivo a "config_lab.h" (mismo directorio) y completar.
+// "config_lab.h" está en .gitignore: NO SUBIR A GIT.
+// ============================================================
+
+// WiFi del laboratorio
+#define WIFI_SSID          "red-del-laboratorio"
+#define WIFI_PASSWORD      "clave-del-laboratorio"
+
+// Servidor de prueba. Opción A: receptor_prueba.py corriendo en la PC
+// (usar la IP que muestra el script). Opción B: insertarDato.php en el servidor.
+#define DATA_UPLOAD_URL    "http://192.168.1.100:8080/insertarDato.php"
+#define DATA_UPLOAD_TOKEN  "prueba-lab"
+
+// Nombre que se guarda junto a cada medición
+#define NOMBRE_ESTACION    "lab-esp32"
+
+// Sin CAMERA_IP no se intentan fotos. Para probar la cámara en el lab,
+// definir CAMERA_IP, CAMERA_PORT, CAMERA_USER, CAMERA_PASSWORD y, si se
+// quiere subir la foto, PHP_UPLOAD_URL.

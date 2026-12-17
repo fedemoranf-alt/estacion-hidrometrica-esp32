@@ -1,0 +1,10 @@
+# Valores elegidos a propósito (común a estación y laboratorio).
+# ESP-IDF los trata como "user-set": no se pierden al regenerar sdkconfig.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# 1.4: el watchdog del RTC que arma el bootloader sigue activo en la
+# aplicación (main.c lo reconfigura a 3 min y lo alimenta). Cubre el arranque
+# y cualquier cuelgue que el watchdog de tareas no detecte.
+CONFIG_BOOTLOADER_WDT_DISABLE_IN_USER_CODE=y
