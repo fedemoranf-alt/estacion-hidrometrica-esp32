@@ -358,7 +358,7 @@ idf.py build
 
 ## Scripts de campo
 
-En `campo/`, para PowerShell en Windows. Guardan todo en `C:\dev\mburicao-campo\<fecha>\`, o en la carpeta de la variable de entorno `MBURICAO_CAMPO`.
+En `campo/`, para PowerShell en Windows. Guardan todo en `visitas\<fecha>\`, una carpeta al lado del repo y fuera de él, porque los respaldos tienen claves. Por ejemplo, con el repo en `C:\dev\mburicao\firmware`, queda en `C:\dev\mburicao\visitas`. Con la variable de entorno `MBURICAO_CAMPO` se puede elegir otra carpeta.
 
 | Script | Qué hace |
 |---|---|

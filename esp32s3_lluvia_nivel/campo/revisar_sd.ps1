@@ -1,6 +1,6 @@
 ﻿# Resumen de una copia de la SD de la estación (solo lee la copia).
 #
-#   .\revisar_sd.ps1 C:\dev\mburicao-campo\2026-11-13\sd_0915
+#   .\revisar_sd.ps1 C:\dev\mburicao\visitas\2026-11-13\sd_0915
 param([Parameter(Mandatory = $true)][string]$Carpeta)
 
 $inv = [Globalization.CultureInfo]::InvariantCulture

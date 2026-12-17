@@ -32,7 +32,7 @@ Con eso, a la mañana se ve en phpMyAdmin si anduvo toda la noche, sin tener la 
 
 ## 1. Grabar el ESP32 (con VS Code)
 
-1. En VS Code: *File → Open Folder* → `C:\dev\mburicao-fw\esp32s3_lluvia_nivel`.
+1. En VS Code: *File → Open Folder* → `C:\dev\mburicao\firmware\esp32s3_lluvia_nivel`.
 2. Abrir una terminal: *Terminal → New Terminal*.
 3. Conectar el ESP32 por USB y buscar su puerto COM. Comparar la lista antes y después de enchufar:
 
@@ -95,7 +95,7 @@ La URL usa `http`, igual que la subida de fotos, así que el token viaja sin cif
 Si todavía no se puede subir el PHP, la misma prueba se hace con el receptor local:
 
 ```powershell
-python C:\dev\mburicao-fw\servidor\receptor_prueba.py
+python C:\dev\mburicao\firmware\servidor\receptor_prueba.py
 ```
 
 El receptor muestra la URL que hay que poner en `config_lab.h`. Si Windows pregunta por el firewall, permitir el acceso en **red privada**. En `http://localhost:8080/` se ven el total, los huecos, los reinicios y las últimas filas.

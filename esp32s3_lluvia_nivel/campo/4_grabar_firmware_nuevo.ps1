@@ -13,7 +13,7 @@ param(
 . (Join-Path $PSScriptRoot 'comun.ps1')
 Initialize-Idf
 $destino = Get-CarpetaDelDia
-$planB   = 'C:\dev\mburicao-fw-binarios\v1.2.1-estacion'
+$planB   = Join-Path $script:Raiz 'binarios\v1.2.1-estacion'
 
 Write-Paso 'Controles previos'
 $respaldo = Get-ChildItem -Path $destino -Filter 'flash_estacion_*.bin.sha256' -ErrorAction SilentlyContinue

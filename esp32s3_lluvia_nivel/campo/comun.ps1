@@ -1,9 +1,14 @@
 ﻿# Funciones compartidas por los scripts de campo. No se ejecuta solo.
 
+$script:Proyecto  = Split-Path $PSScriptRoot -Parent
+
+# Carpeta que contiene al repo (por ejemplo C:\dev\mburicao). A su lado, fuera
+# del repo, están visitas\ y binarios\.
+$script:Raiz      = Split-Path (Split-Path $script:Proyecto -Parent) -Parent
+
 # Carpeta del día donde queda todo lo de la visita (fuera del repo: tiene
 # copias de la flash y de la SD, que incluyen claves de WiFi y de la cámara)
-$script:CampoRaiz = if ($env:MBURICAO_CAMPO) { $env:MBURICAO_CAMPO } else { 'C:\dev\mburicao-campo' }
-$script:Proyecto  = Split-Path $PSScriptRoot -Parent
+$script:CampoRaiz = if ($env:MBURICAO_CAMPO) { $env:MBURICAO_CAMPO } else { Join-Path $script:Raiz 'visitas' }
 
 function Get-CarpetaDelDia {
     $d = Join-Path $script:CampoRaiz (Get-Date -Format 'yyyy-MM-dd')
